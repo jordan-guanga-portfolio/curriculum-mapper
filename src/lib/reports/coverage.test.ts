@@ -31,5 +31,6 @@ describe('coverage', () => {
       { elementId: 'e1', unitId: 'u2' },
     ]
     expect(coverage(elements, alignments).taught.map(e => e.id)).toEqual(['e1'])
+    expect(coverage(elements, alignments).untaught).toEqual([])
   })
 })

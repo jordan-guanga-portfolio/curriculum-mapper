@@ -60,6 +60,20 @@ describe('assessmentAlignment', () => {
       assessmentMaps, rule: { requiresSummative: false },
     })
     expect(result.assessed.map(e => e.id)).toEqual(['e1'])
+    expect(result.taughtButUnassessed).toEqual([])
+  })
+
+  it('counts a cross-unit assessment (element taught in u1, summative assessment in u2)', () => {
+    const elements = [std('e1')]
+    const alignments: Alignment[] = [{ elementId: 'e1', unitId: 'u1' }]
+    const assessments: Assessment[] = [{ id: 'a1', unitId: 'u2', typeId: 't-test' }]
+    const assessmentMaps: AssessmentMap[] = [{ assessmentId: 'a1', elementId: 'e1' }]
+    const result = assessmentAlignment({
+      elements, alignments, assessments, assessmentTypes: types,
+      assessmentMaps, rule: { requiresSummative: true },
+    })
+    expect(result.assessed.map(e => e.id)).toEqual(['e1'])
+    expect(result.taughtButUnassessed).toEqual([])
   })
 
   it('never flags an untaught skill (only taught skills are evaluated)', () => {

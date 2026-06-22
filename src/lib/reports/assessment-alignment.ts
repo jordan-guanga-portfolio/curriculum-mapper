@@ -25,6 +25,9 @@ export function assessmentAlignment(input: {
   const assessmentById = new Map(assessments.map(a => [a.id, a]))
 
   // element id -> does it have a qualifying assessment?
+  // An element is assessed if any qualifying AssessmentMap references it, independent of
+  // which unit the assessment belongs to (assessment_map is a direct element link per the spec;
+  // cross-unit assessment is intentional and allowed).
   const qualifies = (elementId: string): boolean => {
     const maps = assessmentMaps.filter(m => m.elementId === elementId)
     for (const m of maps) {
