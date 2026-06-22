@@ -6,3 +6,6 @@ spike/.env
 spike/.sandbox
 spike/.k
 spike/.s
+
+# SDD scratch (briefs, reports, ledger)
+.superpowers/
