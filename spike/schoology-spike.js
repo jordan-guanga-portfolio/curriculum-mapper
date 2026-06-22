@@ -65,17 +65,29 @@ function authHeader() {
 }
 
 async function call(method, urlPath, body) {
-  const url = urlPath.startsWith('http') ? urlPath : BASE + urlPath;
-  const headers = {
-    Authorization: authHeader(),
-    Accept: 'application/json',
-  };
-  if (body) headers['Content-Type'] = 'application/json';
-  const res = await fetch(url, { method, headers, body: body ? JSON.stringify(body) : undefined });
-  const text = await res.text();
-  let parsed;
-  try { parsed = JSON.parse(text); } catch { parsed = text; }
-  return { status: res.status, ok: res.ok, body: parsed };
+  let url = urlPath.startsWith('http') ? urlPath : BASE + urlPath;
+  // Schoology endpoints like /users/me reply with a 3xx redirect. fetch's default
+  // auto-follow re-sends the SAME OAuth nonce -> Schoology rejects it as a replay.
+  // So we follow redirects manually, re-signing each hop with a fresh nonce.
+  for (let hop = 0; hop < 4; hop++) {
+    const headers = { Authorization: authHeader(), Accept: 'application/json' };
+    if (body) headers['Content-Type'] = 'application/json';
+    const res = await fetch(url, {
+      method,
+      headers,
+      body: body ? JSON.stringify(body) : undefined,
+      redirect: 'manual',
+    });
+    if (res.status >= 300 && res.status < 400 && res.headers.get('location')) {
+      url = res.headers.get('location');
+      continue; // re-issue to the redirect target with a fresh signature
+    }
+    const text = await res.text();
+    let parsed;
+    try { parsed = JSON.parse(text); } catch { parsed = text; }
+    return { status: res.status, ok: res.ok, body: parsed };
+  }
+  return { status: 0, ok: false, body: 'too many redirects' };
 }
 
 function show(label, r) {
@@ -92,10 +104,20 @@ async function verify() {
 }
 
 async function courses() {
-  // As an admin, list sections you can see so we can locate the sandbox SECTION_ID.
-  const r = await call('GET', '/users/me/sections');
-  show('GET /users/me/sections (find your sandbox section id)', r);
-  console.log('\nLook for your sandbox course; its "id" is the SECTION_ID to put in .env.');
+  // Resolve our real uid first (the "me" alias only works on the exact /users/me path).
+  const meRes = await call('GET', '/users/me');
+  const uid = meRes.body && meRes.body.uid;
+  if (!uid) return show('could not resolve uid', meRes);
+  const r = await call('GET', `/users/${uid}/sections`);
+  if (Array.isArray(r.body && r.body.section)) {
+    console.log(`\nYour sections (${r.body.section.length}):`);
+    for (const s of r.body.section) {
+      console.log(`  id=${s.id}  "${s.course_title || ''} — ${s.section_title || ''}"`);
+    }
+    console.log('\nCopy the sandbox course\'s id into SECTION_ID in spike/.env.');
+  } else {
+    show(`GET /users/${uid}/sections`, r);
+  }
 }
 
 function requireSection() {

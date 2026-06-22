@@ -1,0 +1,5 @@
+const crypto=require('crypto'),fs=require('fs'),path=require('path');
+for(const l of fs.readFileSync(path.join(__dirname,'.env'),'utf8').split('\n')){const m=l.match(/^\s*([A-Z_]+)\s*=\s*(.*)\s*$/);if(m)process.env[m[1]]=m[2].trim();}
+const KEY=process.env.SCHOOLOGY_KEY,SECRET=process.env.SCHOOLOGY_SECRET,BASE='https://api.schoology.com/v1';
+const h=()=>`OAuth realm="Schoology API",oauth_consumer_key="${KEY}",oauth_token="",oauth_nonce="${crypto.randomBytes(20).toString('hex')}",oauth_timestamp="${Math.floor(Date.now()/1000)}",oauth_signature_method="PLAINTEXT",oauth_version="1.0",oauth_signature="${encodeURIComponent(SECRET+'&')}"`;
+(async()=>{for(let i=1;i<=40;i++){const r=await fetch(`${BASE}/users/me`,{headers:{Authorization:h(),Accept:'application/json'}});const t=await r.text();if(r.ok){const u=JSON.parse(t);console.log(`\n✓ SUCCESS attempt ${i}: ${u.name_display||u.uid} (uid ${u.uid})`);process.exit(0);}process.stdout.write(`[${r.status}]`);if(!/Duplicate timestamp/.test(t)){console.log(`\n non-nonce: ${t.replace(/\s+/g,' ').slice(0,90)}`);process.exit(1);}await new Promise(x=>setTimeout(x,200));}console.log('\n✗ 40/40 rejected.');})();
