@@ -19,7 +19,7 @@ describe('loadCourseReportInputs (integration)', () => {
     const { data: fw } = await client.from('framework')
       .insert({ name: 'ITest CCSS', kind: 'standard', source: 'ccss' }).select('id').single()
     const { data: el } = await client.from('framework_element')
-      .insert({ framework_id: fw!.id, parent_id: null, code: 'X.1', label: 'Skill X', kind: 'standard', sort: 1 })
+      .insert({ framework_id: fw!.id, parent_id: null, code: 'X.1', label: 'Skill X', sort: 1 })
       .select('id').single()
     await client.from('alignment').insert({ element_id: el!.id, unit_id: unit!.id })
     const { data: type } = await client.from('assessment_type')

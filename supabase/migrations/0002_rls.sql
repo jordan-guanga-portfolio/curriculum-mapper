@@ -14,5 +14,7 @@ begin
       'create policy %I on %I for all to authenticated using (true) with check (true);',
       t || '_authenticated_all', t
     );
+    -- service_role needs explicit SELECT/INSERT/UPDATE/DELETE so integration tests can seed data.
+    execute format('grant select, insert, update, delete on %I to service_role;', t);
   end loop;
 end $$;

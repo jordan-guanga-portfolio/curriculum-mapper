@@ -1,6 +1,6 @@
 import type { SupabaseClient } from '@supabase/supabase-js'
 import type {
-  FrameworkElement, Alignment, Assessment, AssessmentType, AssessmentMap,
+  FrameworkElement, Alignment, Assessment, AssessmentType, AssessmentMap, FrameworkKind,
 } from '../domain/types'
 import {
   mapFrameworkElement, mapAlignment, mapAssessment, mapAssessmentType, mapAssessmentMap,
@@ -32,8 +32,25 @@ export async function loadCourseReportInputs(
     : []
   const unitIds = unitRows.map((u: { id: string }) => u.id)
 
-  const elementRows = await selectOrThrow(
-    client.from('framework_element').select('id, framework_id, parent_id, code, label, kind'),
+  const elementJoinRows = await selectOrThrow<{
+    id: string
+    framework_id: string
+    parent_id: string | null
+    code: string
+    label: string
+    framework: { kind: FrameworkKind } | null
+  }>(
+    client.from('framework_element').select('id, framework_id, parent_id, code, label, framework(kind)'),
+  )
+  const elements = elementJoinRows.map((r) =>
+    mapFrameworkElement({
+      id: r.id,
+      framework_id: r.framework_id,
+      parent_id: r.parent_id,
+      code: r.code,
+      label: r.label,
+      kind: r.framework?.kind ?? 'standard',
+    }),
   )
   const typeRows = await selectOrThrow(
     client.from('assessment_type').select('id, label, is_summative'),
@@ -50,7 +67,7 @@ export async function loadCourseReportInputs(
     : []
 
   return {
-    elements: elementRows.map(mapFrameworkElement),
+    elements,
     alignments: alignmentRows.map(mapAlignment),
     assessments: assessmentRows.map(mapAssessment),
     assessmentTypes: typeRows.map(mapAssessmentType),
