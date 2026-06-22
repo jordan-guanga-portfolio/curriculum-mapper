@@ -32,6 +32,10 @@ export async function loadCourseReportInputs(
     : []
   const unitIds = unitRows.map((u: { id: string }) => u.id)
 
+  // NOTE (interim): elements and assessment types are loaded globally, not scoped
+  // to this course. Correct while there is effectively one framework in play; once
+  // multiple courses/frameworks coexist, coverage/formation would over-report. A
+  // course<->framework association (schema + UI) is deferred to a later plan.
   const elementJoinRows = await selectOrThrow<{
     id: string
     framework_id: string
@@ -42,16 +46,24 @@ export async function loadCourseReportInputs(
   }>(
     client.from('framework_element').select('id, framework_id, parent_id, code, label, framework(kind)'),
   )
-  const elements = elementJoinRows.map((r) =>
-    mapFrameworkElement({
+  const elements = elementJoinRows.map((r) => {
+    const kind = r.framework?.kind
+    if (!kind) {
+      throw new Error(`framework_element ${r.id} has no resolvable framework.kind (orphaned or RLS-hidden framework)`)
+    }
+    return mapFrameworkElement({
       id: r.id,
       framework_id: r.framework_id,
       parent_id: r.parent_id,
       code: r.code,
       label: r.label,
-      kind: r.framework?.kind ?? 'standard',
-    }),
-  )
+      kind,
+    })
+  })
+  // NOTE (interim): elements and assessment types are loaded globally, not scoped
+  // to this course. Correct while there is effectively one framework in play; once
+  // multiple courses/frameworks coexist, coverage/formation would over-report. A
+  // course<->framework association (schema + UI) is deferred to a later plan.
   const typeRows = await selectOrThrow(
     client.from('assessment_type').select('id, label, is_summative'),
   )
