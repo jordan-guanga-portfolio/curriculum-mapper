@@ -39,21 +39,21 @@ export async function loadCourseReportInputs(
   )
   const frameworkIds = courseFrameworks.map((r) => r.framework_id)
 
-  let elementQuery = client
+  const baseElementQuery = client
     .from('framework_element')
     .select('id, framework_id, parent_id, code, label, framework(kind)')
-  if (frameworkIds.length > 0) {
-    elementQuery = elementQuery.in('framework_id', frameworkIds)
-  }
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  const elementJoinRows = await selectOrThrow<{
+  const elementQuery = frameworkIds.length > 0
+    ? baseElementQuery.in('framework_id', frameworkIds) as typeof baseElementQuery
+    : baseElementQuery
+  type ElementJoinRow = {
     id: string
     framework_id: string
     parent_id: string | null
     code: string
     label: string
     framework: { kind: FrameworkKind } | null
-  }>(elementQuery as any)
+  }
+  const elementJoinRows = (await selectOrThrow(elementQuery)) as unknown as ElementJoinRow[]
   const elements = elementJoinRows.map((r) => {
     const kind = r.framework?.kind
     if (!kind) {

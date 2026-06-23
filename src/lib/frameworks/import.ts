@@ -7,9 +7,14 @@ async function findOrCreateFramework(client: SupabaseClient, fw: CcssFramework):
   const { data: existing, error: selErr } = await client
     .from('framework').select('id').eq('name', fw.name).eq('source', fw.source).maybeSingle()
   if (selErr) throw new Error(selErr.message)
-  if (existing) return existing.id
+  if (existing) {
+    const { error: updErr } = await client
+      .from('framework').update({ subject: fw.subject }).eq('id', existing.id)
+    if (updErr) throw new Error(updErr.message)
+    return existing.id
+  }
   const { data: created, error: insErr } = await client
-    .from('framework').insert({ name: fw.name, kind: fw.kind, source: fw.source }).select('id').single()
+    .from('framework').insert({ name: fw.name, kind: fw.kind, source: fw.source, subject: fw.subject }).select('id').single()
   if (insErr) throw new Error(insErr.message)
   return created.id
 }

@@ -13,10 +13,20 @@ describe('CCSS importer (integration)', () => {
 
     // re-run: counts of rows in DB must not grow
     const { count: fwBefore } = await client.from('framework').select('*', { count: 'exact', head: true }).eq('source', 'ccss')
+    const { data: ccssFrameworksBefore } = await client.from('framework').select('id').eq('source', 'ccss')
+    const ccssIdsBefore = (ccssFrameworksBefore ?? []).map((r: { id: string }) => r.id)
+    const { count: elBefore } = await client.from('framework_element').select('*', { count: 'exact', head: true }).in('framework_id', ccssIdsBefore)
+
     const second = await importAllCcss(client)
+
     const { count: fwAfter } = await client.from('framework').select('*', { count: 'exact', head: true }).eq('source', 'ccss')
+    const { data: ccssFrameworksAfter } = await client.from('framework').select('id').eq('source', 'ccss')
+    const ccssIdsAfter = (ccssFrameworksAfter ?? []).map((r: { id: string }) => r.id)
+    const { count: elAfter } = await client.from('framework_element').select('*', { count: 'exact', head: true }).in('framework_id', ccssIdsAfter)
+
     expect(second.frameworks).toBe(first.frameworks)
     expect(fwAfter).toBe(fwBefore)
+    expect(elAfter).toBe(elBefore)
   })
 
   it('wires parent_id from the tree (nested elements have a parent)', async () => {
