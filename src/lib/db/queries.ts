@@ -32,10 +32,20 @@ export async function loadCourseReportInputs(
     : []
   const unitIds = unitRows.map((u: { id: string }) => u.id)
 
-  // NOTE (interim): elements and assessment types are loaded globally, not scoped
-  // to this course. Correct while there is effectively one framework in play; once
-  // multiple courses/frameworks coexist, coverage/formation would over-report. A
-  // course<->framework association (schema + UI) is deferred to a later plan.
+  // Which frameworks does this course align to? If none are explicitly
+  // associated, fall back to all frameworks (preserves single-course behavior).
+  const courseFrameworks = await selectOrThrow<{ framework_id: string }>(
+    client.from('course_framework').select('framework_id').eq('course_id', courseId),
+  )
+  const frameworkIds = courseFrameworks.map((r) => r.framework_id)
+
+  let elementQuery = client
+    .from('framework_element')
+    .select('id, framework_id, parent_id, code, label, framework(kind)')
+  if (frameworkIds.length > 0) {
+    elementQuery = elementQuery.in('framework_id', frameworkIds)
+  }
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const elementJoinRows = await selectOrThrow<{
     id: string
     framework_id: string
@@ -43,9 +53,7 @@ export async function loadCourseReportInputs(
     code: string
     label: string
     framework: { kind: FrameworkKind } | null
-  }>(
-    client.from('framework_element').select('id, framework_id, parent_id, code, label, framework(kind)'),
-  )
+  }>(elementQuery as any)
   const elements = elementJoinRows.map((r) => {
     const kind = r.framework?.kind
     if (!kind) {
@@ -60,10 +68,6 @@ export async function loadCourseReportInputs(
       kind,
     })
   })
-  // NOTE (interim): elements and assessment types are loaded globally, not scoped
-  // to this course. Correct while there is effectively one framework in play; once
-  // multiple courses/frameworks coexist, coverage/formation would over-report. A
-  // course<->framework association (schema + UI) is deferred to a later plan.
   const typeRows = await selectOrThrow(
     client.from('assessment_type').select('id, label, is_summative'),
   )
