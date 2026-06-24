@@ -48,3 +48,7 @@ spike/.s
 
 # SDD scratch (briefs, reports, ledger)
 .superpowers/
+
+# Playwright
+test-results/
+playwright-report/
