@@ -8,20 +8,28 @@ describe('loadCourseOutline (integration)', () => {
   let courseId: string
 
   beforeAll(async () => {
-    const { data: subj } = await client.from('subject').insert({ name: 'Outline Subj' }).select('id').single()
-    const { data: course } = await client.from('course')
+    const { data: subj, error: e1 } = await client.from('subject').insert({ name: 'Outline Subj' }).select('id').single()
+    if (e1) throw e1
+    const { data: course, error: e2 } = await client.from('course')
       .insert({ subject_id: subj!.id, name: 'Outline Course', year: '2026' }).select('id').single()
+    if (e2) throw e2
     courseId = course!.id
-    const { data: t1 } = await client.from('term')
+    const { data: t1, error: e3 } = await client.from('term')
       .insert({ course_id: courseId, label: 'Quarter 1', kind: 'quarter', sort: 1 }).select('id').single()
-    const { data: t2 } = await client.from('term')
+    if (e3) throw e3
+    const { data: t2, error: e4 } = await client.from('term')
       .insert({ course_id: courseId, label: 'Quarter 2', kind: 'quarter', sort: 2 }).select('id').single()
-    const { data: u1 } = await client.from('unit')
+    if (e4) throw e4
+    const { data: u1, error: e5 } = await client.from('unit')
       .insert({ term_id: t1!.id, title: 'Unit A', sort: 1 }).select('id').single()
-    await client.from('unit').insert({ term_id: t2!.id, title: 'Unit B', sort: 1 })
-    const { data: type } = await client.from('assessment_type')
+    if (e5) throw e5
+    const { error: e6 } = await client.from('unit').insert({ term_id: t2!.id, title: 'Unit B', sort: 1 })
+    if (e6) throw e6
+    const { data: type, error: e7 } = await client.from('assessment_type')
       .insert({ label: 'Outline Test', is_summative: true }).select('id').single()
-    await client.from('assessment').insert({ unit_id: u1!.id, title: 'A Test', type_id: type!.id })
+    if (e7) throw e7
+    const { error: e8 } = await client.from('assessment').insert({ unit_id: u1!.id, title: 'A Test', type_id: type!.id })
+    if (e8) throw e8
   })
 
   it('assembles a CourseOutline ordered by term/unit sort, renderable to text', async () => {
