@@ -10,7 +10,8 @@
     "test": "vitest run",
     "test:integration": "vitest run --config vitest.integration.config.ts",
     "test:watch": "vitest",
-    "db:import-ccss": "tsx scripts/import-ccss.ts"
+    "db:import-ccss": "tsx scripts/import-ccss.ts",
+    "export-course": "tsx scripts/export-course.ts"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.108.2",
