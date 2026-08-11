@@ -154,7 +154,24 @@ accusation about a teacher. They must be visibly different colors.
 ~2,000 standards against every course is an unreadable grid.
 `framework_element.parent_id` already models the hierarchy.
 
-### 3.7 Metrics are division-aware
+### 3.7 Bible and Character & Leadership get no content framework in v1
+
+Decided 2026-08-11. No standards framework is adopted for Bible, Character &
+Leadership, QT or Chapel. ACSI publishes Bible standards but they sit behind
+member login, and CSIS-authored standards would have to be written first.
+
+These subjects therefore render as **No framework** (§3.5) on any
+content-standards heat map — a category, not a gap, and explicitly not a
+finding about the teachers.
+
+They are **not** invisible: their documents carry throughlines and habits like
+every other, so they appear normally on the TfT heat map. Only the content-
+standards axis is blank for them.
+
+Revisit if ACSI Bible standards become available, or if the school decides to
+author its own — at which point §3.1's crosswalk applies unchanged.
+
+### 3.8 Metrics are division-aware
 
 An elementary teacher's gradebook spans six subjects for one roster; a secondary
 teacher's spans one subject across six rosters. Any per-class or per-week metric
