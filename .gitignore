@@ -52,3 +52,6 @@ spike/.s
 # Playwright
 test-results/
 playwright-report/
+
+# Rendered markdown previews
+*.preview.html
