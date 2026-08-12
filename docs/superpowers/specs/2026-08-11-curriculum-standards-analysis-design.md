@@ -154,22 +154,46 @@ accusation about a teacher. They must be visibly different colors.
 ~2,000 standards against every course is an unreadable grid.
 `framework_element.parent_id` already models the hierarchy.
 
-### 3.7 Bible and Character & Leadership get no content framework in v1
+### 3.7 Formation and non-academic subjects get no content framework in v1
 
-Decided 2026-08-11. No standards framework is adopted for Bible, Character &
-Leadership, QT or Chapel. ACSI publishes Bible standards but they sit behind
-member login, and CSIS-authored standards would have to be written first.
+Decided 2026-08-11, **extended 2026-08-12**. No standards framework is adopted
+for:
+
+| Subject | Timetable labels |
+|---|---|
+| Bible / QT / Chapel | `Bible`, `QT`, `C/B, Bible, QT, Chapel` |
+| Character & Leadership | `Character & Leadership`, `Life Skill` |
+| Fine Art | `Fine Art`, `Visual Art & Studio` |
+| PE | `P.E.`, `Sports Club`, `Fencing` |
+
+The original four were excluded because ACSI publishes Bible standards but they
+sit behind member login, and CSIS-authored standards would have to be written
+first. Fine Art and PE were added on 2026-08-12 by the same reasoning: external
+frameworks do exist (National Core Arts Standards, SHAPE America), but CSIS is
+not adopting them, so there is nothing to measure against and a heat map cell
+would be measuring nothing.
 
 These subjects therefore render as **No framework** (§3.5) on any
 content-standards heat map — a category, not a gap, and explicitly not a
 finding about the teachers.
 
-They are **not** invisible: their documents carry throughlines and habits like
-every other, so they appear normally on the TfT heat map. Only the content-
-standards axis is blank for them.
+They are **not** invisible on other axes:
+
+- Their documents carry throughlines and habits like every other, so they appear
+  normally on the **TfT heat map**.
+- They are still counted on the **scope & sequence document map**, which asks
+  whether a plan exists, not whether it aligns to standards. Those are different
+  questions and this decision only answers the second.
+
+**Music is deliberately not on this list.** It sits in the same coverage band as
+Fine Art and PE but was not named in the 2026-08-12 decision. Treat it as
+undecided rather than assuming either way.
 
 Revisit if ACSI Bible standards become available, or if the school decides to
 author its own — at which point §3.1's crosswalk applies unchanged.
+
+Implemented as `NO_FRAMEWORK_SUBJECTS` in `src/lib/frameworks/scope.ts` so the
+decision is enforced in one place rather than restated per surface.
 
 ### 3.8 Metrics are division-aware
 
