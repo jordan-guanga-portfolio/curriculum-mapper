@@ -13,7 +13,8 @@
     "db:import-ccss": "tsx scripts/import-ccss.ts",
     "db:create-user": "tsx scripts/create-user.ts",
     "export-course": "tsx scripts/export-course.ts",
-    "test:smoke": "playwright test tests/smoke.spec.ts --reporter=line"
+    "test:smoke": "playwright test tests/smoke.spec.ts --reporter=line",
+    "fetch:framework-sources": "tsx scripts/fetch-framework-sources.ts"
   },
   "dependencies": {
     "@base-ui/react": "^1.6.0",
