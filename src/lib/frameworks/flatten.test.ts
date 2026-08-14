@@ -1,8 +1,8 @@
 import { describe, it, expect } from 'vitest'
 import { flattenNodes } from './flatten'
-import type { CcssNode } from './ccss-types'
+import type { FrameworkNode } from './types'
 
-const tree: CcssNode[] = [
+const tree: FrameworkNode[] = [
   {
     code: 'A-SSE', label: 'Structure', children: [
       { code: 'A-SSE.A.1', label: 'one' },

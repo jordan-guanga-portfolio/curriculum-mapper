@@ -1,4 +1,4 @@
-import type { CcssNode } from './ccss-types'
+import type { FrameworkNode } from './types'
 
 export interface FlatElement {
   code: string
@@ -7,9 +7,9 @@ export interface FlatElement {
   sort: number
 }
 
-export function flattenNodes(roots: CcssNode[]): FlatElement[] {
+export function flattenNodes(roots: FrameworkNode[]): FlatElement[] {
   const out: FlatElement[] = []
-  function walk(nodes: CcssNode[], parentCode: string | null): void {
+  function walk(nodes: FrameworkNode[], parentCode: string | null): void {
     nodes.forEach((node, index) => {
       out.push({ code: node.code, label: node.label, parentCode, sort: index })
       if (node.children && node.children.length > 0) {

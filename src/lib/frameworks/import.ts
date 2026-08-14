@@ -1,9 +1,9 @@
 import type { SupabaseClient } from '@supabase/supabase-js'
 import ccss from '../../data/ccss.json'
-import type { CcssFramework } from './ccss-types'
+import type { FrameworkSpec } from './types'
 import { flattenNodes } from './flatten'
 
-async function findOrCreateFramework(client: SupabaseClient, fw: CcssFramework): Promise<string> {
+async function findOrCreateFramework(client: SupabaseClient, fw: FrameworkSpec): Promise<string> {
   const { data: existing, error: selErr } = await client
     .from('framework').select('id').eq('name', fw.name).eq('source', fw.source).maybeSingle()
   if (selErr) throw new Error(selErr.message)
@@ -21,7 +21,7 @@ async function findOrCreateFramework(client: SupabaseClient, fw: CcssFramework):
 
 export async function importFramework(
   client: SupabaseClient,
-  fw: CcssFramework,
+  fw: FrameworkSpec,
 ): Promise<{ frameworkId: string; elementCount: number }> {
   const frameworkId = await findOrCreateFramework(client, fw)
   const flat = flattenNodes(fw.roots)
@@ -54,7 +54,7 @@ export async function importFramework(
 export async function importAllCcss(
   client: SupabaseClient,
 ): Promise<{ frameworks: number; elements: number }> {
-  const frameworks = ccss as CcssFramework[]
+  const frameworks = ccss as unknown as FrameworkSpec[]
   let elements = 0
   for (const fw of frameworks) {
     const res = await importFramework(client, fw)

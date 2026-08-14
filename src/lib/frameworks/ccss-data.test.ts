@@ -1,10 +1,10 @@
 import { describe, it, expect } from 'vitest'
 import data from '../../data/ccss.json'
-import type { CcssFramework, CcssNode } from './ccss-types'
+import type { FrameworkSpec, FrameworkNode } from './types'
 
-const frameworks = data as CcssFramework[]
+const frameworks = data as unknown as FrameworkSpec[]
 
-function allCodes(nodes: CcssNode[]): string[] {
+function allCodes(nodes: FrameworkNode[]): string[] {
   return nodes.flatMap((n) => [n.code, ...allCodes(n.children ?? [])])
 }
 

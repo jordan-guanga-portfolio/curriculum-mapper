@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest'
 import { createServiceClient } from '../db/client'
 import { importAllCcss, importFramework } from './import'
-import type { CcssFramework } from './ccss-types'
+import type { FrameworkSpec } from './types'
 
 const client = createServiceClient()
 
@@ -30,7 +30,7 @@ describe('CCSS importer (integration)', () => {
   })
 
   it('wires parent_id from the tree (nested elements have a parent)', async () => {
-    const fw: CcssFramework = {
+    const fw: FrameworkSpec = {
       name: 'ITest Nest FW', source: 'ccss', kind: 'standard', subject: 'Math',
       roots: [{ code: 'ROOT-X', label: 'root', children: [{ code: 'CHILD-X', label: 'child' }] }],
     }
