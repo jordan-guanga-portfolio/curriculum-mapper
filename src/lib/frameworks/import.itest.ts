@@ -4,6 +4,7 @@ import { importAllFrameworks, importFramework } from './import'
 import { ALL_FRAMEWORKS } from '@/data/frameworks'
 import type { FrameworkSpec } from './types'
 import { flattenNodes } from './flatten'
+import { mathShorthandAliases } from './aliases'
 
 const client = createServiceClient()
 
@@ -66,4 +67,46 @@ describe('framework importer (integration)', () => {
     expect(data!.label).toBe('updated')
     await client.from('framework').delete().eq('id', frameworkId)
   })
+
+  it('writes math shorthand aliases and stays idempotent', async () => {
+    await importAllFrameworks(client)
+    const { data: fw } = await client.from('framework')
+      .select('id').eq('name', 'Common Core Math').single()
+    const { data: el } = await client.from('framework_element')
+      .select('id').eq('framework_id', fw!.id).eq('code', 'HSF-IF.B.4').single()
+    const { data: aliases } = await client.from('framework_element_alias')
+      .select('alias').eq('element_id', el!.id)
+    expect((aliases ?? []).map((a: { alias: string }) => a.alias).sort())
+      .toEqual(['F-IF.4', 'HSF-IF.4'])
+
+    const { count: before } = await client.from('framework_element_alias')
+      .select('*', { count: 'exact', head: true })
+    await importAllFrameworks(client)
+    const { count: after } = await client.from('framework_element_alias')
+      .select('*', { count: 'exact', head: true })
+    expect(after).toBe(before)
+    expect(before).toBe(701)
+  }, 120_000)
+
+  // Counted through an inner join rather than `.in(element_id, [...])`: NGSS has
+  // 279 elements, and that many UUIDs in a query string returns HTTP 414.
+  async function aliasCount(frameworkName: string): Promise<number | null> {
+    const { data: fw } = await client.from('framework')
+      .select('id').eq('name', frameworkName).single()
+    const { count, error } = await client.from('framework_element_alias')
+      .select('element_id, framework_element!inner(framework_id)', { count: 'exact', head: true })
+      .eq('framework_element.framework_id', fw!.id)
+    if (error) throw new Error(error.message)
+    return count
+  }
+
+  it('writes no aliases for non-math frameworks', async () => {
+    expect(await aliasCount('Next Generation Science Standards')).toBe(0)
+    expect(await aliasCount('Common Core ELA')).toBe(0)
+    expect(mathShorthandAliases('HS-PS1-2')).toEqual([])
+  }, 120_000)
+
+  it('accounts for every alias against Common Core Math', async () => {
+    expect(await aliasCount('Common Core Math')).toBe(701)
+  }, 120_000)
 })

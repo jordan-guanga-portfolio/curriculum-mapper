@@ -2,6 +2,7 @@ import type { SupabaseClient } from '@supabase/supabase-js'
 import { ALL_FRAMEWORKS } from '../../data/frameworks'
 import type { FrameworkSpec } from './types'
 import { flattenNodes, type FlatElement } from './flatten'
+import { mathShorthandAliases } from './aliases'
 
 const CHUNK = 500
 
@@ -43,6 +44,24 @@ function chunked<T>(items: T[], size: number): T[][] {
   return out
 }
 
+async function upsertAliases(
+  client: SupabaseClient,
+  idByCode: Map<string, string>,
+): Promise<void> {
+  const rows: { element_id: string; alias: string }[] = []
+  for (const [code, elementId] of idByCode) {
+    for (const alias of mathShorthandAliases(code)) {
+      rows.push({ element_id: elementId, alias })
+    }
+  }
+  for (const batch of chunked(rows, CHUNK)) {
+    const { error } = await client
+      .from('framework_element_alias')
+      .upsert(batch, { onConflict: 'element_id,alias', ignoreDuplicates: true })
+    if (error) throw new Error(`aliases: ${error.message}`)
+  }
+}
+
 export async function importFramework(
   client: SupabaseClient,
   fw: FrameworkSpec,
@@ -70,6 +89,8 @@ export async function importFramework(
       }
     }
   }
+
+  await upsertAliases(client, idByCode)
 
   return { frameworkId, elementCount: flat.length }
 }
