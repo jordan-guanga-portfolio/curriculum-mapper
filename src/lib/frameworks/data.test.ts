@@ -14,13 +14,19 @@ const EXPECTED_LEAVES: Record<string, number> = {
   'C3 Framework for Social Studies': 280,
   'TfT Throughlines': 11,
   'TfT Habits of Learning': 5,
+  'AP Calculus AB/BC (CED)': 114,
+  'AP Statistics (CED)': 59,
+  'AP Biology (CED)': 64,
+  'AP Comparative Government and Politics (CED)': 48,
 }
 
 describe('generated framework data', () => {
-  it('ships all six frameworks', () => {
+  it('ships all ten frameworks', () => {
     expect(ALL_FRAMEWORKS.map((f) => f.name)).toEqual([
       'Common Core Math', 'Common Core ELA', 'Next Generation Science Standards',
       'C3 Framework for Social Studies', 'TfT Throughlines', 'TfT Habits of Learning',
+      'AP Calculus AB/BC (CED)', 'AP Statistics (CED)', 'AP Biology (CED)',
+      'AP Comparative Government and Politics (CED)',
     ])
   })
 

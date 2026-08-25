@@ -1,0 +1,242 @@
+{
+  "name": "AP Comparative Government and Politics (CED)",
+  "source": "ap",
+  "kind": "standard",
+  "subject": "Social Studies",
+  "roots": [
+    {
+      "code": "AP-COGO.UNITS",
+      "label": "Units",
+      "children": [
+        {
+          "code": "AP-COGO.U1",
+          "label": "Unit 1: Political Systems, Regimes, and Governments",
+          "children": [
+            {
+              "code": "AP-COGO.1.1",
+              "label": "The Practice of Political Scientists"
+            },
+            {
+              "code": "AP-COGO.1.2",
+              "label": "Defining Political Organizations"
+            },
+            {
+              "code": "AP-COGO.1.3",
+              "label": "Democracy vs. Authoritarianism"
+            },
+            {
+              "code": "AP-COGO.1.4",
+              "label": "Democratization"
+            },
+            {
+              "code": "AP-COGO.1.5",
+              "label": "Sources of Power and Authority"
+            },
+            {
+              "code": "AP-COGO.1.6",
+              "label": "Change in Power and Authority"
+            },
+            {
+              "code": "AP-COGO.1.7",
+              "label": "Federal and Unitary Systems"
+            },
+            {
+              "code": "AP-COGO.1.8",
+              "label": "Political Legitimacy"
+            },
+            {
+              "code": "AP-COGO.1.9",
+              "label": "Sustaining Legitimacy"
+            },
+            {
+              "code": "AP-COGO.1.10",
+              "label": "Political Stability"
+            }
+          ]
+        },
+        {
+          "code": "AP-COGO.U2",
+          "label": "Unit 2: Political Institutions",
+          "children": [
+            {
+              "code": "AP-COGO.2.1",
+              "label": "Parliamentary, Presidential, and Semi-Presidential Systems"
+            },
+            {
+              "code": "AP-COGO.2.2",
+              "label": "Comparing Parliamentary, Presidential, and Semi-Presidential Systems"
+            },
+            {
+              "code": "AP-COGO.2.3",
+              "label": "Executive Systems"
+            },
+            {
+              "code": "AP-COGO.2.4",
+              "label": "Executive Term Limits"
+            },
+            {
+              "code": "AP-COGO.2.5",
+              "label": "Removal of Executives"
+            },
+            {
+              "code": "AP-COGO.2.6",
+              "label": "Legislative Systems"
+            },
+            {
+              "code": "AP-COGO.2.7",
+              "label": "Independent Legislatures"
+            },
+            {
+              "code": "AP-COGO.2.8",
+              "label": "Judicial Systems"
+            },
+            {
+              "code": "AP-COGO.2.9",
+              "label": "Independent Judiciaries"
+            }
+          ]
+        },
+        {
+          "code": "AP-COGO.U3",
+          "label": "Unit 3: Political Culture and Participation",
+          "children": [
+            {
+              "code": "AP-COGO.3.1",
+              "label": "Civil Society"
+            },
+            {
+              "code": "AP-COGO.3.2",
+              "label": "Political Culture"
+            },
+            {
+              "code": "AP-COGO.3.3",
+              "label": "Political Ideologies"
+            },
+            {
+              "code": "AP-COGO.3.4",
+              "label": "Political Values and Beliefs"
+            },
+            {
+              "code": "AP-COGO.3.5",
+              "label": "Nature and Role of Political Participation"
+            },
+            {
+              "code": "AP-COGO.3.6",
+              "label": "Forces that Impact Political Participation"
+            },
+            {
+              "code": "AP-COGO.3.7",
+              "label": "Civil Rights and Civil Liberties"
+            },
+            {
+              "code": "AP-COGO.3.8",
+              "label": "Political and Social Cleavages"
+            },
+            {
+              "code": "AP-COGO.3.9",
+              "label": "Challenges from Political and Social Cleavages"
+            }
+          ]
+        },
+        {
+          "code": "AP-COGO.U4",
+          "label": "Unit 4: Party and Electoral Systems and Citizen Organizations",
+          "children": [
+            {
+              "code": "AP-COGO.4.1",
+              "label": "Electoral Systems and Rules"
+            },
+            {
+              "code": "AP-COGO.4.2",
+              "label": "Objectives of Election Rules"
+            },
+            {
+              "code": "AP-COGO.4.3",
+              "label": "Political Party Systems"
+            },
+            {
+              "code": "AP-COGO.4.4",
+              "label": "Role of Political Party Systems"
+            },
+            {
+              "code": "AP-COGO.4.5",
+              "label": "Impact of Social Movements and Interest Groups"
+            },
+            {
+              "code": "AP-COGO.4.6",
+              "label": "Pluralist and Corporatist Interests"
+            }
+          ]
+        },
+        {
+          "code": "AP-COGO.U5",
+          "label": "Unit 5: Political and Economic Changes and Development",
+          "children": [
+            {
+              "code": "AP-COGO.5.1",
+              "label": "Impact of Global Economic and Technological Forces"
+            },
+            {
+              "code": "AP-COGO.5.2",
+              "label": "Political Responses to Global Market Forces"
+            },
+            {
+              "code": "AP-COGO.5.3",
+              "label": "Challenges from Globalization"
+            },
+            {
+              "code": "AP-COGO.5.4",
+              "label": "Policies and Economic Liberalization"
+            },
+            {
+              "code": "AP-COGO.5.5",
+              "label": "International and Supranational Organizations"
+            },
+            {
+              "code": "AP-COGO.5.6",
+              "label": "Adaptation of Social Policies"
+            },
+            {
+              "code": "AP-COGO.5.7",
+              "label": "Impact of Industrialization and Economic Development"
+            },
+            {
+              "code": "AP-COGO.5.8",
+              "label": "Causes and Effects of Demographic Change"
+            },
+            {
+              "code": "AP-COGO.5.9",
+              "label": "Impact of Natural Resources"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "AP-COGO.IDEAS",
+      "label": "Big Ideas",
+      "children": [
+        {
+          "code": "AP-COGO.PAU",
+          "label": "Power and Authority"
+        },
+        {
+          "code": "AP-COGO.LEG",
+          "label": "Legitimacy and Stability"
+        },
+        {
+          "code": "AP-COGO.DEM",
+          "label": "Democratization"
+        },
+        {
+          "code": "AP-COGO.IEF",
+          "label": "Internal/External Forces"
+        },
+        {
+          "code": "AP-COGO.MPA",
+          "label": "Methods of Political Analysis"
+        }
+      ]
+    }
+  ]
+}
