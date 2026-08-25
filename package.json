@@ -14,7 +14,8 @@
     "db:create-user": "tsx scripts/create-user.ts",
     "export-course": "tsx scripts/export-course.ts",
     "test:smoke": "playwright test tests/smoke.spec.ts --reporter=line",
-    "fetch:framework-sources": "tsx scripts/fetch-framework-sources.ts"
+    "fetch:framework-sources": "tsx scripts/fetch-framework-sources.ts",
+    "build:frameworks": "tsx scripts/build-frameworks.ts"
   },
   "dependencies": {
     "@base-ui/react": "^1.6.0",

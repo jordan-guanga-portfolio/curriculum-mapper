@@ -1,5 +1,5 @@
 import type { SupabaseClient } from '@supabase/supabase-js'
-import ccss from '../../data/ccss.json'
+import { ALL_FRAMEWORKS } from '../../data/frameworks'
 import type { FrameworkSpec } from './types'
 import { flattenNodes } from './flatten'
 
@@ -54,7 +54,7 @@ export async function importFramework(
 export async function importAllCcss(
   client: SupabaseClient,
 ): Promise<{ frameworks: number; elements: number }> {
-  const frameworks = ccss as unknown as FrameworkSpec[]
+  const frameworks = ALL_FRAMEWORKS
   let elements = 0
   for (const fw of frameworks) {
     const res = await importFramework(client, fw)
