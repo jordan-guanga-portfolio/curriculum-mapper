@@ -10,12 +10,12 @@
     "test": "vitest run",
     "test:integration": "vitest run --config vitest.integration.config.ts",
     "test:watch": "vitest",
-    "db:import-ccss": "tsx scripts/import-ccss.ts",
     "db:create-user": "tsx scripts/create-user.ts",
     "export-course": "tsx scripts/export-course.ts",
     "test:smoke": "playwright test tests/smoke.spec.ts --reporter=line",
     "fetch:framework-sources": "tsx scripts/fetch-framework-sources.ts",
-    "build:frameworks": "tsx scripts/build-frameworks.ts"
+    "build:frameworks": "tsx scripts/build-frameworks.ts",
+    "db:import-frameworks": "tsx scripts/import-frameworks.ts"
   },
   "dependencies": {
     "@base-ui/react": "^1.6.0",
