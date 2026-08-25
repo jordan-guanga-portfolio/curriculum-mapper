@@ -1,14 +1,14 @@
 import { describe, it, expect, beforeAll } from 'vitest'
 import { loadCoverageMatrix, loadCourseDetail, listFrameworkSummaries } from './server'
 import { createServiceClient } from '../db/client'
-import { importAllCcss } from '../frameworks/import'
+import { importAllFrameworks } from '../frameworks/import'
 
 const ALGEBRA = '22222222-2222-2222-2222-222222222222'
 
 describe('ui-data server (integration, seeded)', () => {
   beforeAll(async () => {
-    // ensure CCSS frameworks exist for the framework summary test
-    await importAllCcss(createServiceClient())
+    // ensure the standards frameworks exist for the framework summary test
+    await importAllFrameworks(createServiceClient())
   })
 
   it('lists framework summaries with element counts', async () => {

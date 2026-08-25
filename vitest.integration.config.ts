@@ -10,6 +10,7 @@ export default defineConfig({
         __dirname,
         'node_modules/server-only/empty.js',
       ),
+      '@': path.resolve(__dirname, 'src'),
     },
   },
   test: {

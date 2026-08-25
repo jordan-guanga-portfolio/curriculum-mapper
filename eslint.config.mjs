@@ -12,6 +12,11 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Throwaway Schoology API spike scripts, kept for the record of what the
+    // API can and cannot do. Plain CommonJS, never shipped, never imported by
+    // the app -- linting them only produced 45 errors that made `npm run lint`
+    // useless as a gate.
+    "spike/**",
   ]),
 ]);
 

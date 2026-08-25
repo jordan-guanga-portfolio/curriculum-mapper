@@ -52,3 +52,9 @@ spike/.s
 # Playwright
 test-results/
 playwright-report/
+
+# Rendered markdown previews
+*.preview.html
+
+# Python bytecode from ad-hoc script imports
+__pycache__/

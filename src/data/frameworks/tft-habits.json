@@ -1,0 +1,28 @@
+{
+  "name": "TfT Habits of Learning",
+  "source": "tft",
+  "kind": "disposition",
+  "subject": null,
+  "roots": [
+    {
+      "code": "HOL.CourageousDesigning",
+      "label": "Courageous Designing"
+    },
+    {
+      "code": "HOL.CuriousThinking",
+      "label": "Curious Thinking"
+    },
+    {
+      "code": "HOL.GraciousCommunicating",
+      "label": "Gracious Communicating"
+    },
+    {
+      "code": "HOL.JoyFilledCollaborating",
+      "label": "Joy-Filled Collaborating"
+    },
+    {
+      "code": "HOL.PurposefullyReflecting",
+      "label": "Purposefully Reflecting"
+    }
+  ]
+}

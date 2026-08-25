@@ -1,0 +1,324 @@
+{
+  "name": "AP Biology (CED)",
+  "source": "ap",
+  "kind": "standard",
+  "subject": "Science",
+  "roots": [
+    {
+      "code": "AP-BIO.UNITS",
+      "label": "Units",
+      "children": [
+        {
+          "code": "AP-BIO.U1",
+          "label": "Unit 1: Chemistry of Life",
+          "children": [
+            {
+              "code": "AP-BIO.1.1",
+              "label": "Structure of Water and Hydrogen Bonding"
+            },
+            {
+              "code": "AP-BIO.1.2",
+              "label": "Elements of Life"
+            },
+            {
+              "code": "AP-BIO.1.3",
+              "label": "Introduction to Macromolecules"
+            },
+            {
+              "code": "AP-BIO.1.4",
+              "label": "Carbohydrates"
+            },
+            {
+              "code": "AP-BIO.1.5",
+              "label": "Lipids"
+            },
+            {
+              "code": "AP-BIO.1.6",
+              "label": "Nucleic Acids"
+            },
+            {
+              "code": "AP-BIO.1.7",
+              "label": "Proteins"
+            }
+          ]
+        },
+        {
+          "code": "AP-BIO.U2",
+          "label": "Unit 2: Cells",
+          "children": [
+            {
+              "code": "AP-BIO.2.1",
+              "label": "Cell Structure and Function"
+            },
+            {
+              "code": "AP-BIO.2.2",
+              "label": "Cell Size"
+            },
+            {
+              "code": "AP-BIO.2.3",
+              "label": "Plasma Membrane"
+            },
+            {
+              "code": "AP-BIO.2.4",
+              "label": "Membrane Permeability"
+            },
+            {
+              "code": "AP-BIO.2.5",
+              "label": "Membrane Transport"
+            },
+            {
+              "code": "AP-BIO.2.6",
+              "label": "Facilitated Diffusion"
+            },
+            {
+              "code": "AP-BIO.2.7",
+              "label": "Tonicity and Osmoregulation"
+            },
+            {
+              "code": "AP-BIO.2.8",
+              "label": "Mechanisms of Transport"
+            },
+            {
+              "code": "AP-BIO.2.9",
+              "label": "Cell Compartmentalization"
+            },
+            {
+              "code": "AP-BIO.2.10",
+              "label": "Origins of Cell Compartmentalization"
+            }
+          ]
+        },
+        {
+          "code": "AP-BIO.U3",
+          "label": "Unit 3: Cellular Energetics",
+          "children": [
+            {
+              "code": "AP-BIO.3.1",
+              "label": "Enzymes"
+            },
+            {
+              "code": "AP-BIO.3.2",
+              "label": "Environmental Impacts on Enzyme Function"
+            },
+            {
+              "code": "AP-BIO.3.3",
+              "label": "Cellular Energy"
+            },
+            {
+              "code": "AP-BIO.3.4",
+              "label": "Photosynthesis"
+            },
+            {
+              "code": "AP-BIO.3.5",
+              "label": "Cellular Respiration"
+            }
+          ]
+        },
+        {
+          "code": "AP-BIO.U4",
+          "label": "Unit 4: Cell Communication and Cell Cycle",
+          "children": [
+            {
+              "code": "AP-BIO.4.1",
+              "label": "Cell Communication"
+            },
+            {
+              "code": "AP-BIO.4.2",
+              "label": "Introduction to Signal Transduction"
+            },
+            {
+              "code": "AP-BIO.4.3",
+              "label": "Signal Transduction Pathways"
+            },
+            {
+              "code": "AP-BIO.4.4",
+              "label": "Feedback"
+            },
+            {
+              "code": "AP-BIO.4.5",
+              "label": "Cell Cycle"
+            },
+            {
+              "code": "AP-BIO.4.6",
+              "label": "Regulation of Cell Cycle"
+            }
+          ]
+        },
+        {
+          "code": "AP-BIO.U5",
+          "label": "Unit 5: Heredity",
+          "children": [
+            {
+              "code": "AP-BIO.5.1",
+              "label": "Meiosis"
+            },
+            {
+              "code": "AP-BIO.5.2",
+              "label": "Meiosis and Genetic Diversity"
+            },
+            {
+              "code": "AP-BIO.5.3",
+              "label": "Mendelian Genetics"
+            },
+            {
+              "code": "AP-BIO.5.4",
+              "label": "Non-Mendelian Genetics"
+            },
+            {
+              "code": "AP-BIO.5.5",
+              "label": "Environmental Effects on Phenotype"
+            }
+          ]
+        },
+        {
+          "code": "AP-BIO.U6",
+          "label": "Unit 6: Gene Expression and Regulation",
+          "children": [
+            {
+              "code": "AP-BIO.6.1",
+              "label": "DNA and RNA Structure"
+            },
+            {
+              "code": "AP-BIO.6.2",
+              "label": "DNA Replication"
+            },
+            {
+              "code": "AP-BIO.6.3",
+              "label": "Transcription and RNA Processing"
+            },
+            {
+              "code": "AP-BIO.6.4",
+              "label": "Translation"
+            },
+            {
+              "code": "AP-BIO.6.5",
+              "label": "Regulation of Gene Expression"
+            },
+            {
+              "code": "AP-BIO.6.6",
+              "label": "Gene Expression and Cell Specialization"
+            },
+            {
+              "code": "AP-BIO.6.7",
+              "label": "Mutations"
+            },
+            {
+              "code": "AP-BIO.6.8",
+              "label": "Biotechnology"
+            }
+          ]
+        },
+        {
+          "code": "AP-BIO.U7",
+          "label": "Unit 7: Natural Selection",
+          "children": [
+            {
+              "code": "AP-BIO.7.1",
+              "label": "Introduction to Natural Selection"
+            },
+            {
+              "code": "AP-BIO.7.2",
+              "label": "Natural Selection"
+            },
+            {
+              "code": "AP-BIO.7.3",
+              "label": "Artificial Selection"
+            },
+            {
+              "code": "AP-BIO.7.4",
+              "label": "Population Genetics"
+            },
+            {
+              "code": "AP-BIO.7.5",
+              "label": "Hardy-Weinberg Equilibrium"
+            },
+            {
+              "code": "AP-BIO.7.6",
+              "label": "Evidence of Evolution"
+            },
+            {
+              "code": "AP-BIO.7.7",
+              "label": "Common Ancestry"
+            },
+            {
+              "code": "AP-BIO.7.8",
+              "label": "Continuing Evolution"
+            },
+            {
+              "code": "AP-BIO.7.9",
+              "label": "Phylogeny"
+            },
+            {
+              "code": "AP-BIO.7.10",
+              "label": "Speciation"
+            },
+            {
+              "code": "AP-BIO.7.11",
+              "label": "Variations in Populations"
+            },
+            {
+              "code": "AP-BIO.7.12",
+              "label": "Origins of Life on Earth"
+            }
+          ]
+        },
+        {
+          "code": "AP-BIO.U8",
+          "label": "Unit 8: Ecology",
+          "children": [
+            {
+              "code": "AP-BIO.8.1",
+              "label": "Responses to the Environment"
+            },
+            {
+              "code": "AP-BIO.8.2",
+              "label": "Energy Flow Through Ecosystems"
+            },
+            {
+              "code": "AP-BIO.8.3",
+              "label": "Population Ecology"
+            },
+            {
+              "code": "AP-BIO.8.4",
+              "label": "Effect of Density on Populations"
+            },
+            {
+              "code": "AP-BIO.8.5",
+              "label": "Community Ecology"
+            },
+            {
+              "code": "AP-BIO.8.6",
+              "label": "Biodiversity"
+            },
+            {
+              "code": "AP-BIO.8.7",
+              "label": "Disruptions in Ecosystems"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "AP-BIO.IDEAS",
+      "label": "Big Ideas",
+      "children": [
+        {
+          "code": "AP-BIO.EVO",
+          "label": "Evolution"
+        },
+        {
+          "code": "AP-BIO.ENE",
+          "label": "Energetics"
+        },
+        {
+          "code": "AP-BIO.IST",
+          "label": "Information Storage and Transmission"
+        },
+        {
+          "code": "AP-BIO.SYI",
+          "label": "Systems Interactions"
+        }
+      ]
+    }
+  ]
+}

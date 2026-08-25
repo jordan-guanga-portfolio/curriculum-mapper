@@ -1,0 +1,52 @@
+{
+  "name": "TfT Throughlines",
+  "source": "tft",
+  "kind": "disposition",
+  "subject": null,
+  "roots": [
+    {
+      "code": "TL.BeautyCreator",
+      "label": "Beauty Creator"
+    },
+    {
+      "code": "TL.CommunityBuilder",
+      "label": "Community Builder"
+    },
+    {
+      "code": "TL.CreationEnjoyer",
+      "label": "Creation Enjoyer"
+    },
+    {
+      "code": "TL.EarthKeeper",
+      "label": "Earth Keeper"
+    },
+    {
+      "code": "TL.GodWorshipper",
+      "label": "God Worshipper"
+    },
+    {
+      "code": "TL.IdolatryDiscerner",
+      "label": "Idolatry Discerner"
+    },
+    {
+      "code": "TL.ImageReflector",
+      "label": "Image Reflector"
+    },
+    {
+      "code": "TL.JusticeSeeker",
+      "label": "Justice Seeker"
+    },
+    {
+      "code": "TL.OrderDiscoverer",
+      "label": "Order Discoverer"
+    },
+    {
+      "code": "TL.ServantWorker",
+      "label": "Servant Worker"
+    },
+    {
+      "code": "TL.TruthSeeker",
+      "label": "Truth Seeker"
+    }
+  ]
+}
